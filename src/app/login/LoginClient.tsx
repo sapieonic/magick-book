@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight, Eye, EyeOff, Lock } from "lucide-react";
+import { Eye, EyeOff, Lock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input, Field, Label } from "@/components/ui/Field";
 import { Panel } from "@/components/ui/Panel";
@@ -153,7 +153,7 @@ export function LoginClient() {
             </div>
           )}
           <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy === "email"}>
-            {mode === "signin" ? "Sign in" : "Create account"} <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
+            {mode === "signin" ? "Sign in" : "Create account"}
           </Button>
         </form>
         </>
@@ -183,9 +183,9 @@ export function LoginClient() {
                 <li key={a.email}>
                   <Button variant="secondary" className="w-full justify-between" loading={busy === a.email} onClick={() => signInWithEmail(a.email)}>
                     <span className="truncate">
-                      {a.name} <span className="font-normal text-ink-3">· {a.role}</span>
+                      {a.name} <span className="font-normal text-ink-3">{a.role}</span>
                     </span>
-                    <span className="hidden font-mono text-[12px] text-ink-3 sm:inline">{a.email}</span>
+                    <span className="text-[12px] text-ink-2">{a.email}</span>
                   </Button>
                 </li>
               ))}

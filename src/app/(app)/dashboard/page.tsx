@@ -38,9 +38,9 @@ function Today({ data }: { data: DashboardData }) {
   return (
     <>
       <TodayHeader data={data} />
-      <PipelineRibbon data={data} />
       <PageSplit railLabel="Receivables" rail={<ReceivablesRail receivables={data.receivables} upcoming={data.upcoming} now={now} />}>
         <WorkQueue items={data.queue} now={now} />
+        <PipelineRibbon data={data} />
         <StageTable pipeline={data.pipeline} now={now} />
       </PageSplit>
     </>
@@ -53,16 +53,11 @@ function TodaySkeleton() {
       <span className="sr-only" role="status">
         Loading today
       </span>
-      <Panel>
+      <div>
         <Skeleton className="h-4 w-48" />
         <Skeleton className="mt-3 h-8 w-full max-w-2xl" />
         <Skeleton className="mt-2 h-8 w-2/3 max-w-xl" />
-      </Panel>
-      <Panel>
-        <Skeleton className="h-4 w-40" />
-        <Skeleton className="mt-4 h-7 w-full" />
-        <Skeleton className="mt-2 h-6 w-full" />
-      </Panel>
+      </div>
       <PageSplit
         rail={[0, 1].map((i) => (
           <Panel key={i}>
@@ -77,6 +72,11 @@ function TodaySkeleton() {
           {[0, 1, 2, 3].map((i) => (
             <Skeleton key={i} className="mt-4 h-10 w-full" />
           ))}
+        </Panel>
+        <Panel>
+          <Skeleton className="h-4 w-40" />
+          <Skeleton className="mt-4 h-7 w-full" />
+          <Skeleton className="mt-2 h-6 w-full" />
         </Panel>
       </PageSplit>
     </div>

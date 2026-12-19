@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Serverless Framework
 .serverless
+
+# Hallmark redesign scratchpad
+.hallmark/

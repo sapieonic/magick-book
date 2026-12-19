@@ -47,7 +47,7 @@ function NavLink({ item, active, badge }: { item: NavItem; active: boolean; badg
       {badge && <span className={cn("tnum text-[12px] font-normal text-ink-3 max-xl:sr-only", badge.className)}>{badge.text}</span>}
       <RailTip>
         {item.label}
-        {badge && ` · ${badge.text}`}
+        {badge && `, ${badge.text}`}
       </RailTip>
     </Link>
   );
@@ -68,7 +68,7 @@ export function Sidebar({ summary }: { summary: NavSummary | null }) {
   return (
     <nav
       aria-label="Primary"
-      className="glass sticky top-3 z-30 hidden h-[calc(100dvh-24px)] w-14 shrink-0 flex-col gap-0.5 rounded-shell px-[5px] py-4 md:flex xl:w-[232px] xl:px-3"
+      className="sticky top-0 z-30 hidden h-dvh w-14 shrink-0 flex-col gap-0.5 border-r border-line bg-surface px-[5px] py-4 md:flex xl:w-[232px] xl:px-3"
     >
       <Link
         href="/dashboard"

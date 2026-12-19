@@ -39,7 +39,7 @@ export function SegmentedControl<V extends string>({
       role="radiogroup"
       aria-label={aria["aria-label"]}
       onKeyDown={onKeyDown}
-      className={cn("inline-flex items-center gap-0.5 rounded-control bg-sunk p-0.5", className)}
+      className={cn("inline-flex max-w-full items-center gap-0.5 rounded-control bg-sunk p-0.5", className)}
     >
       {options.map((o) => {
         const active = o.value === value;
@@ -55,7 +55,7 @@ export function SegmentedControl<V extends string>({
             className={cn(
               "inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[8px] px-2.5 font-medium transition-colors",
               size === "sm" ? "h-6 text-[12px] max-md:h-9" : "h-[30px] text-[13px] max-md:h-10",
-              active ? "glass-card text-ink-1" : "border border-transparent text-ink-2 hover:text-ink-1",
+              active ? "border border-line bg-glass-card text-ink-1 dark:border-line-strong dark:bg-line" : "border border-transparent text-ink-2 hover:text-ink-1",
             )}
           >
             {o.icon && <o.icon className="size-4" strokeWidth={1.5} />}

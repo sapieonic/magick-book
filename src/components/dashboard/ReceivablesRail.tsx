@@ -64,7 +64,7 @@ function WhoOwes({ r }: { r: DashboardReceivables }) {
           {r.debtors.map((d) => (
             <li key={d.accountId} className={`flex items-baseline justify-between gap-3 ${ROW}`}>
               <Link href={`/accounts/${d.accountId}?tab=invoices`} className="min-w-0 text-ink-1 hover:underline">
-                {d.name} <span className="text-[13px] text-ink-3">· {plural(d.invoices, "invoice")}</span>
+                {d.name} <span className="text-[13px] text-ink-3">, {plural(d.invoices, "invoice")}</span>
               </Link>
               <Money value={d.amount} />
             </li>

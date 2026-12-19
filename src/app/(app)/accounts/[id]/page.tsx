@@ -147,7 +147,7 @@ export default function AccountDetailPage({ params }: { params: Promise<{ id: st
 
       <StatementBar finance={finance} invoices={invoiceList} expenses={expenseList} onAddExpense={add({ kind: "expense" })} />
 
-      <div className="glass rounded-panel px-4 pt-3.5 md:px-6">
+      <div className="rounded-panel border border-line bg-surface px-4 pt-3.5 md:px-6">
         <Tabs<Tab>
           aria-label="Account sections"
           value={tab}

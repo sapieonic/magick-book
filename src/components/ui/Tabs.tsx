@@ -50,7 +50,7 @@ export function Tabs<K extends string>({
 
   if (routed) {
     return (
-      <nav aria-label={aria["aria-label"]} className={cn("flex gap-6 overflow-x-auto border-b border-line-strong", className)}>
+      <nav aria-label={aria["aria-label"]} className={cn("flex gap-4 overflow-x-auto border-b border-line-strong pr-8 md:gap-6", className)}>
         {tabs.map((t) => (
           <Link key={t.key} href={t.href!} aria-current={t.key === value ? "page" : undefined} className={tabClass(t.key === value)}>
             {label(t)}
@@ -71,7 +71,7 @@ export function Tabs<K extends string>({
   }
 
   return (
-    <div role="tablist" aria-label={aria["aria-label"]} onKeyDown={onKeyDown} className={cn("flex gap-6 overflow-x-auto border-b border-line-strong", className)}>
+    <div role="tablist" aria-label={aria["aria-label"]} onKeyDown={onKeyDown} className={cn("flex gap-4 overflow-x-auto border-b border-line-strong pr-8 md:gap-6", className)}>
       {tabs.map((t) => (
         <button
           key={t.key}

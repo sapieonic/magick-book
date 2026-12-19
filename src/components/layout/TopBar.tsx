@@ -22,7 +22,7 @@ export function TopBar({
   const shortcut = useShortcutLabel("K");
 
   return (
-    <header className="glass sticky top-2 z-20 flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 rounded-panel py-2 pl-4 pr-1 md:top-3 md:py-2.5 md:pl-[22px] md:pr-3.5">
+    <header className="sticky top-0 z-20 flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-ground py-2 pl-4 pr-2 md:py-2.5 md:pl-6 md:pr-4">
       <div ref={titleRef} className="flex min-w-0 flex-[1_1_auto] flex-wrap items-center gap-x-3 gap-y-2 max-md:basis-20" />
 
       <button

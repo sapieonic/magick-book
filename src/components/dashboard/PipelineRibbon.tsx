@@ -37,15 +37,15 @@ export function PipelineRibbon({ data }: { data: DashboardData }) {
       meta={
         <>
           {formatMoney(total, true)}
-          <span className="max-md:hidden"> · each band is drawn to its rupee value</span>
+          <span className="max-md:hidden">, each band is drawn to its rupee value</span>
         </>
       }
       actions={
         <span className="tnum">
           <span className="max-md:hidden">
             Open {formatMoney(data.openValue, true)} in {plural(data.openLeads, "lead")}
-            {won && won.count > 0 && <> · Won {formatMoney(won.value, true)} in {won.count}</>}
-            {" · "}
+            {won && won.count > 0 && <>, Won {formatMoney(won.value, true)} in {won.count}</>}
+            {", "}
           </span>
           <Link href="/leads" className="link">
             Open board

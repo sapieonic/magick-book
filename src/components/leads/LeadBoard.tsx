@@ -592,7 +592,7 @@ function DropShelf({
       role="group"
       aria-label="Parked and lost"
       className={cn(
-        "glass flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-panel px-4 py-3",
+        "flex flex-wrap items-center gap-x-4 gap-y-2.5 rounded-panel border border-line bg-surface px-4 py-3",
         dragging && "sticky bottom-3 z-20 animate-rise shadow-pop",
       )}
     >
@@ -603,7 +603,7 @@ function DropShelf({
       </span>
       <span className="flex-1" />
       <span className="text-[12px] text-ink-3 max-md:hidden">
-        Keys: <KbdHint>1</KbdHint>–<KbdHint>5</KbdHint> move stage · <KbdHint>L</KbdHint> lost · <KbdHint>P</KbdHint> park ·{" "}
+        Keys: <KbdHint>1</KbdHint> to <KbdHint>5</KbdHint> move stage, <KbdHint>L</KbdHint> lost, <KbdHint>P</KbdHint> park,{" "}
         <KbdHint>Enter</KbdHint> open
       </span>
     </div>

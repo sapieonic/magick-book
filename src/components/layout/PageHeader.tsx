@@ -53,7 +53,7 @@ export function PageHeader({
 
   if (!shell) {
     return (
-      <header className="glass flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 rounded-panel px-4 py-2.5">
+      <header className="flex min-h-14 flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2.5">
         {heading}
         {actions && <div className="ml-auto flex items-center gap-2">{actions}</div>}
       </header>

@@ -33,7 +33,7 @@ export function CollectedByMonth({ collected, className }: { collected: Collecte
     <Panel title="Collected by month" className={className}>
       <p className="-mt-2 mb-4 text-[13px] text-ink-3">
         {period}
-        {total > 0 && <> · {formatMoney(total, true)} in total</>}
+        {total > 0 && <>, {formatMoney(total, true)} in total</>}
       </p>
       {total === 0 ? (
         <p className="rounded-card bg-hover px-4 py-10 text-center text-[13px] text-ink-2">No payments in the last six months.</p>

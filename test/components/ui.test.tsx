@@ -87,9 +87,9 @@ describe("Avatar", () => {
 });
 
 describe("Button", () => {
-  it("draws the primary action in solid ink", () => {
+  it("draws the primary action in the accent fill", () => {
     render(<Button variant="primary">Save</Button>);
-    expect(screen.getByRole("button", { name: "Save" })).toHaveClass("bg-ink-1", "text-on-ink");
+    expect(screen.getByRole("button", { name: "Save" })).toHaveClass("bg-accent", "text-accent-ink");
   });
   it("defaults to the glass secondary at the 34px control height", () => {
     render(<Button>Mark paid</Button>);
