@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { Types } from "mongoose";
 import { startTestDB, stopTestDB, clearDB } from "../helpers/db";
 
@@ -12,7 +12,6 @@ const envKeys = [
   "NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN",
   "NEXT_PUBLIC_FIREBASE_PROJECT_ID",
   "NEXT_PUBLIC_FIREBASE_APP_ID",
-  "NODE_ENV",
 ] as const;
 const saved: Partial<Record<(typeof envKeys)[number], string | undefined>> = {};
 
@@ -63,15 +62,14 @@ describe("loginGlimpseAllowed", () => {
   });
 
   it("is off in production against a persistent database unless demo login is explicit", () => {
-    const previous = process.env.NODE_ENV;
-    process.env.NODE_ENV = "production";
+    vi.stubEnv("NODE_ENV", "production");
     try {
       delete process.env.ALLOW_DEMO_LOGIN;
       expect(loginGlimpseAllowed()).toBe(false);
       process.env.ALLOW_DEMO_LOGIN = "true";
       expect(loginGlimpseAllowed()).toBe(true);
     } finally {
-      process.env.NODE_ENV = previous;
+      vi.unstubAllEnvs();
     }
   });
 });
@@ -134,6 +132,22 @@ describe("loadLoginGlimpse", () => {
       accountId: archived._id,
       number: 12,
       amount: 8000,
+      status: "sent",
+      issuedAt: new Date(),
+    });
+    await models.Invoice.create({
+      workspaceId: workspace._id,
+      accountId: archived._id,
+      number: 13,
+      amount: 7000,
+      status: "sent",
+      issuedAt: new Date(),
+    });
+    await models.Invoice.create({
+      workspaceId: workspace._id,
+      accountId: archived._id,
+      number: 14,
+      amount: 6000,
       status: "sent",
       issuedAt: new Date(),
     });

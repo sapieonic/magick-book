@@ -63,14 +63,20 @@ export async function loadLoginGlimpse(): Promise<LoginGlimpseData | null> {
     if (lead.stage in pipeline) pipeline[lead.stage as PipelineStage] += lead.estValue || 0;
   }
 
-  const rows = await Invoice.find({ workspaceId, deletedAt: null, status: { $in: ["sent", "overdue", "paid"] } })
+  const accounts = await Account.find({ workspaceId, deletedAt: null })
+    .select("name")
+    .lean<Pick<IAccount, "_id" | "name">[]>();
+  const liveIds = accounts.map((a) => a._id);
+  const names = new Map(accounts.map((a) => [String(a._id), a.name]));
+  const rows = await Invoice.find({
+    workspaceId,
+    deletedAt: null,
+    status: { $in: ["sent", "overdue", "paid"] },
+    accountId: { $in: liveIds },
+  })
     .sort({ issuedAt: -1 })
     .limit(3)
     .lean<Pick<IInvoice, "_id" | "accountId" | "number" | "amount" | "status" | "issuedAt" | "dueAt">[]>();
-  const accounts = await Account.find({ workspaceId, deletedAt: null, _id: { $in: rows.map((r) => r.accountId) } })
-    .select("name")
-    .lean<Pick<IAccount, "_id" | "name">[]>();
-  const names = new Map(accounts.map((a) => [String(a._id), a.name]));
   const now = new Date();
 
   return {
