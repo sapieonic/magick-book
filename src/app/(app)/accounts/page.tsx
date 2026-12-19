@@ -154,8 +154,9 @@ export default function AccountsPage() {
 
       <Panel aria-label="Accounts ledger">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <div className="max-w-full overflow-x-auto">
+          <div className="max-w-full overflow-x-auto pb-1">
             <SegmentedControl
+              className="max-md:flex-wrap"
               aria-label="Show"
               value={view}
               onChange={(v) => {

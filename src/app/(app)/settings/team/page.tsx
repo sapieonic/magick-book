@@ -99,7 +99,7 @@ export default function TeamPage() {
             {loading ? (
               <RowsSkeleton rows={3} label="Loading members" />
             ) : (
-              <Table>
+              <Table className="max-md:[&_thead]:hidden">
                 <thead>
                   <tr>
                     <Th>Member</Th>
@@ -134,11 +134,29 @@ export default function TeamPage() {
   );
 }
 
+function RoleSelect({ m, busy, onRole }: { m: MemberDTO; busy: boolean; onRole: (r: Role) => void }) {
+  return (
+    <div className="w-full min-w-0 md:w-[11.5rem]">
+      <Select
+        aria-label={`Role for ${m.name}`}
+        value={m.role}
+        disabled={busy}
+        onChange={(e) => onRole(e.target.value as Role)}
+        className="h-[30px]"
+      >
+        {ROLES.map((r) => (
+          <option key={r} value={r}>{ROLE_COPY[r].title}</option>
+        ))}
+      </Select>
+    </div>
+  );
+}
+
 function MemberRow({ m, busy, onRole, onRemove }: { m: MemberDTO; busy: boolean; onRole: (r: Role) => void; onRemove: () => void }) {
   const fixed = m.isOwner || m.isYou;
   return (
-    <tr>
-      <Td>
+    <tr className="max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:items-center max-md:gap-x-2 max-md:border-b max-md:border-line max-md:py-2">
+      <Td className="max-md:col-start-1 max-md:block max-md:h-auto max-md:border-b-0">
         <span className="flex items-center gap-2.5 py-1.5">
           <Avatar name={m.name} size={28} tone={m.isYou ? "ink" : "neutral"} className="shrink-0" />
           <TwoLine
@@ -148,39 +166,30 @@ function MemberRow({ m, busy, onRole, onRemove }: { m: MemberDTO; busy: boolean;
                 {m.isYou && <span className="text-ink-3"> (you)</span>}
               </>
             }
-            secondary={m.email}
+            secondary={<span className="break-all">{m.email}</span>}
             phoneOnly
           />
         </span>
       </Td>
       <Td hideOnPhone className="text-ink-2">{m.email}</Td>
-      <Td>
+      <Td className="max-md:col-span-2 max-md:block max-md:h-auto max-md:border-b-0 max-md:pt-1">
         {fixed ? (
           <span className="inline-flex items-center gap-2">
             {ROLE_COPY[m.role].title}
             {m.isOwner && <Tag>owner</Tag>}
           </span>
         ) : (
-          <div className="w-[150px] max-md:w-[124px]">
-            <Select
-              aria-label={`Role for ${m.name}`}
-              value={m.role}
-              disabled={busy}
-              onChange={(e) => onRole(e.target.value as Role)}
-              className="h-[30px]"
-            >
-              {ROLES.map((r) => (
-                <option key={r} value={r}>{ROLE_COPY[r].title}</option>
-              ))}
-            </Select>
-          </div>
+          <RoleSelect m={m} busy={busy} onRole={onRole} />
         )}
+        <span className="mt-2 block md:hidden">
+          <StatusPill tone={m.status === "active" ? "paid" : "due"}>{m.status === "active" ? "Active" : "Invited"}</StatusPill>
+        </span>
       </Td>
       <Td hideOnPhone className="text-ink-2">{m.invitedByName ?? "–"}</Td>
       <Td hideOnPhone>
         <StatusPill tone={m.status === "active" ? "paid" : "due"}>{m.status === "active" ? "Active" : "Invited"}</StatusPill>
       </Td>
-      <Td className="w-10 text-right">
+      <Td className="w-10 text-right max-md:col-start-2 max-md:row-start-1 max-md:block max-md:h-auto max-md:border-b-0">
         {!fixed && (
           <Button variant="ghost" size="sm" onClick={onRemove} loading={busy} aria-label={`Remove ${m.name}`}>
             <Trash2 className="size-4" strokeWidth={1.5} aria-hidden />

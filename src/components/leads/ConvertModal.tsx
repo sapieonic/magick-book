@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
 import { Modal } from "@/components/ui/Overlay";
 import { Button } from "@/components/ui/Button";
 import { Input, Select, Field } from "@/components/ui/Field";
@@ -121,7 +120,7 @@ export function ConvertModal({
 
       <div className="mt-6 flex gap-3">
         <Button variant="primary" onClick={convert} loading={busy}>
-          Create account <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
+          Create account
         </Button>
         <Button variant="ghost" onClick={onClose}>
           Cancel

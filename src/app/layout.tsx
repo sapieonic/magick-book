@@ -1,28 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed, IBM_Plex_Mono } from "next/font/google";
+import { Wix_Madefor_Display, Wix_Madefor_Text } from "next/font/google";
 import "./globals.css";
 import { ToastProvider } from "@/components/ui/Toast";
 import { ConfirmProvider } from "@/components/ui/ConfirmDialog";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
+const wixDisplay = Wix_Madefor_Display({
+  variable: "--font-wix-display",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const plexCondensed = IBM_Plex_Sans_Condensed({
-  variable: "--font-plex-condensed",
+const wixText = Wix_Madefor_Text({
+  variable: "--font-wix-text",
   subsets: ["latin"],
-  weight: ["500", "600"],
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -36,10 +29,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  // The ground colour (globals.css) until ThemeProvider repoints both tags at the theme the user chose.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef1f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#111315" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f0ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#1c1d28" },
   ],
 };
 
@@ -50,7 +42,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plexSans.variable} ${plexCondensed.variable} ${plexMono.variable} h-full`}
+      className={`${wixDisplay.variable} ${wixText.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

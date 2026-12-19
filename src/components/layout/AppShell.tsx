@@ -53,11 +53,11 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <ShellContext.Provider value={shell}>
-      <div className="flex min-h-dvh gap-3 p-2 md:p-3">
+      <div className="flex min-h-dvh">
         <Sidebar summary={summary} />
-        <div className="flex min-w-0 flex-1 flex-col gap-2 md:gap-3">
+        <div className="flex min-w-0 flex-1 flex-col">
           <TopBar titleRef={setTitleSlot} actionsRef={setActionsSlot} />
-          <main className="min-w-0 flex-1 max-md:pb-[calc(84px+env(safe-area-inset-bottom))]">{children}</main>
+          <main className="min-w-0 flex-1 px-3 py-3 md:px-6 md:py-5 max-md:pb-[calc(84px+env(safe-area-inset-bottom))]">{children}</main>
         </div>
         <MobileTabBar />
       </div>

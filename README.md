@@ -42,7 +42,7 @@ then run each account — contacts, invoices and expenses — to see true margin
 | Layer | Choice |
 | --- | --- |
 | Framework | **Next.js 16** (App Router, Turbopack) + React 19 + TypeScript |
-| Styling | **Tailwind CSS v4** (CSS-first tokens in `globals.css`, light and dark); IBM Plex Sans, Plex Sans Condensed and Plex Mono; `lucide-react` icons |
+| Styling | **Tailwind CSS v4** (CSS-first tokens in `globals.css`, light and dark); Wix Madefor Display and Wix Madefor Text; `lucide-react` icons |
 | Database | **MongoDB** via Mongoose (MongoDB Atlas in prod; in-memory for local dev) |
 | Auth | **Firebase Auth** (client + Admin SDK), JWT session cookies via `jose` |
 | Files | **S3** (presigned URLs) for invoice files and account documents |

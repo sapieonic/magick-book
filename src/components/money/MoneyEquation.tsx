@@ -111,7 +111,7 @@ function Term({
       <span className={cn("block text-[13px] font-medium", labelClassName ?? "text-ink-3")}>{label}</span>
       <Money value={value} compact className="figure block text-[40px] tracking-[-0.01em] md:text-[56px]" />
       <span className="mt-1.5 block text-[13px] text-ink-3">
-        <Money value={value} /> · {caption}
+        <Money value={value} />, {caption}
       </span>
     </button>
   );

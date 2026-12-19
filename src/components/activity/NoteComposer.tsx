@@ -121,7 +121,7 @@ export function NoteComposer({
         {remind ? (
           <>
             <span className="mr-auto inline-flex items-center gap-1.5 text-[13px] text-ink-2">
-              <BellRing className="size-4" strokeWidth={1.5} aria-hidden /> Reminder mode · press Enter to pick a time
+              <BellRing className="size-4" strokeWidth={1.5} aria-hidden /> Reminder mode, press Enter to pick a time
             </span>
             <Button size="sm" variant="ghost" onClick={() => setText("")}>
               Cancel

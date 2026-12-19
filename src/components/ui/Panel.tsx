@@ -35,7 +35,7 @@ export function Panel({
             ruled ? "border-b border-line-strong pb-1.5" : "mb-2.5",
           )}
         >
-          <h2 className="text-[14px] font-semibold text-ink-1">
+          <h2 className="text-[15px] font-medium text-ink-1">
             {title}
             {meta != null && (
               <>

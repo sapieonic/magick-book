@@ -142,7 +142,7 @@ function ItemTitle({ item }: { item: WorkItem }) {
 function ItemContext({ item, now }: { item: WorkItem; now: Date }) {
   const parts: ReactNode[] = [];
   if (item.kind === "invoice") {
-    parts.push(<span className="font-mono text-[13px]">Invoice #{item.invoiceNumber}</span>);
+    parts.push(<span className="tnum text-[13px]">Invoice #{item.invoiceNumber}</span>);
     const late = item.dueAt ? calendarDaysBetween(now, item.dueAt) : 0;
     if (late > 0) parts.push(<span className="text-overdue">{plural(late, "day")} overdue</span>);
   } else {
@@ -155,7 +155,7 @@ function ItemContext({ item, now }: { item: WorkItem; now: Date }) {
     <>
       {parts.map((p, i) => (
         <span key={i}>
-          {i > 0 && " · "}
+          {i > 0 && ", "}
           {p}
         </span>
       ))}

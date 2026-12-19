@@ -14,12 +14,12 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Control height: 34px, or a 44px touch target with 16px text on phones (smaller text makes iOS zoom the page on focus). */
-const CONTROL_H = "h-[34px] max-md:h-11 max-md:text-[16px]";
+const CONTROL_H = "h-9 max-md:h-11 max-md:text-[16px]";
 
 const CONTROL =
-  "w-full rounded-control border border-line-strong bg-control px-2.5 text-ink-1 placeholder:text-ink-3 transition-[border-color,box-shadow] " +
-  "focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent-tint disabled:opacity-60 " +
-  "aria-[invalid=true]:border-overdue aria-[invalid=true]:focus:ring-overdue-tint";
+  "w-full rounded-control border border-ink-3 bg-control px-2.5 text-ink-1 placeholder:text-ink-3 transition-[border-color] " +
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-55 " +
+  "aria-[invalid=true]:border-overdue";
 
 export function Label({
   children,

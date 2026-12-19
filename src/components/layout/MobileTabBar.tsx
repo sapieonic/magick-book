@@ -12,7 +12,7 @@ function Tab({ item, active }: { item: NavItem; active: boolean }) {
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-14 flex-col items-center justify-center gap-0.5 rounded-control text-[12px]",
+        "flex h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-control px-0.5 text-[12px]",
         active ? "font-semibold text-accent" : "font-medium text-ink-2",
       )}
     >
@@ -32,11 +32,11 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="glass fixed inset-x-2 bottom-[calc(8px+env(safe-area-inset-bottom))] z-30 grid h-[68px] grid-cols-5 items-center rounded-[22px] px-1 md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid h-[68px] grid-cols-5 items-center border-t border-line bg-surface px-1 pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       {tabs(NAV.slice(0, half))}
       <div className="flex justify-center">
-        <button type="button" onClick={newLead} aria-label="New lead" className="flex h-11 w-[52px] items-center justify-center rounded-control bg-ink-1 text-on-ink">
+        <button type="button" onClick={newLead} aria-label="New lead" className="flex h-11 w-[52px] items-center justify-center rounded-full bg-accent text-accent-ink">
           <Plus className="size-[22px]" strokeWidth={1.5} aria-hidden />
         </button>
       </div>

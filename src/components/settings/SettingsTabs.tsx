@@ -20,8 +20,8 @@ export function SettingsTabs() {
   const pathname = usePathname();
   const active = TABS.find((t) => pathname === t.href || pathname.startsWith(`${t.href}/`))?.key ?? "team";
   return (
-    <div className="glass rounded-panel px-4 pt-3.5 md:px-6">
-      <Tabs aria-label="Settings" value={active} tabs={TABS} className="border-b-0" />
+    <div className="min-w-0 overflow-x-auto rounded-panel border border-line bg-surface px-4 pt-3.5 md:px-6">
+      <Tabs aria-label="Settings" value={active} tabs={TABS} className="border-b-0 max-md:flex-wrap max-md:overflow-visible max-md:pr-0" />
     </div>
   );
 }

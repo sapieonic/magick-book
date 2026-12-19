@@ -47,7 +47,7 @@ function PlanValue({ plan, value }: { plan: string; value: number }) {
   return (
     <span className="whitespace-nowrap">
       {plan && <span className="text-ink-2">{plan}</span>}
-      {plan && value > 0 && <span className="text-ink-3"> · </span>}
+      {plan && value > 0 && <span className="text-ink-3">, </span>}
       {value > 0 && (
         <>
           <Money value={value} />
@@ -163,10 +163,16 @@ export function AccountsTable({
                     </Link>
                   }
                   secondary={
-                    <span className="block truncate xl:hidden">
-                      {!archived && <span className="md:hidden">{STATUS_META[a.status].label} · </span>}
-                      {a.ownerName || "No owner"}
-                      {a.plan && ` · ${a.plan}`}
+                    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 xl:hidden">
+                      {!archived && (
+                        <span className="md:hidden">
+                          <StatusPill status={a.status} />
+                        </span>
+                      )}
+                      <span className="truncate">
+                        {a.ownerName || "No owner"}
+                        {a.plan && `, ${a.plan}`}
+                      </span>
                     </span>
                   }
                 />

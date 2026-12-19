@@ -35,7 +35,7 @@ export function AgingBuckets({
     <Panel
       className="xl:flex xl:flex-1 xl:flex-col"
       title="Outstanding by age"
-      meta={owed ? "select a band to filter the ledger" : undefined}
+      meta={owed ? <span className="mt-1 block font-normal md:mt-0 md:inline">Select a band to filter the ledger</span> : undefined}
       actions={
         selected ? (
           <Button size="sm" variant="ghost" onClick={() => onSelect(null)}>
@@ -80,14 +80,14 @@ export function AgingBuckets({
                   {b.label}
                   {b.key !== "current" && <span className="sr-only"> overdue</span>}
                 </span>
-                <Money value={b.amount} className="figure block text-[22px] leading-[1.25]" />
+                {!empty && <Money value={b.amount} className="figure block text-[22px] leading-[1.25]" />}
                 <span className="block text-[13px] text-ink-3">
                   {empty ? (
                     "Nothing here"
                   ) : (
                     <>
-                      {plural(b.count, "invoice")} · {b.pct}% of what is owed
-                      {b.accounts.length > 0 && <> · {accountsLine(b.accounts)}</>}
+                      {plural(b.count, "invoice")}, {b.pct}% of what is owed
+                      {b.accounts.length > 0 && <>, {accountsLine(b.accounts)}</>}
                     </>
                   )}
                 </span>

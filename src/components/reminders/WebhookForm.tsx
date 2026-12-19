@@ -99,7 +99,7 @@ export function WebhookForm({
         className="flex items-center gap-2.5 rounded-full font-medium text-ink-1"
       >
         <span className={cn("relative h-5 w-9 shrink-0 rounded-full transition-colors", enabled ? "bg-accent" : "bg-line-strong")}>
-          <span className={cn("absolute top-0.5 size-4 rounded-full bg-surface shadow-card transition-[left]", enabled ? "left-[18px]" : "left-0.5")} />
+          <span className={cn("absolute top-0.5 left-0.5 size-4 rounded-full bg-surface shadow-card transition-transform", enabled ? "translate-x-[14px]" : "translate-x-0")} />
         </span>
         Call this webhook when a reminder is due
       </button>

@@ -27,7 +27,7 @@ function NameLink({ lead, dragging, describedBy }: { lead: LeadDTO; dragging?: b
  * and the owner's initials.
  */
 export function LeadCard({ lead, dragging, describedBy }: { lead: LeadDTO; dragging?: boolean; describedBy?: string }) {
-  const subtitle = [lead.title, lead.company].filter(Boolean).join(" · ");
+  const subtitle = [lead.title, lead.company].filter(Boolean).join(", ");
   const classified = !!lead.category && lead.category !== DEFAULT_LEAD_CATEGORY;
   const meta = [classified && formatCategoryLabel(lead.category), lead.commentCount > 0 && plural(lead.commentCount, "note")]
     .filter(Boolean)
@@ -75,7 +75,7 @@ export function LeadRow({ lead, dragging, describedBy }: { lead: LeadDTO; draggi
       <NameLink lead={lead} dragging={dragging} describedBy={describedBy} />
       <Money value={lead.estValue} compact className="text-right text-[14px] font-medium" />
       <span className="truncate text-ink-3">
-        {lead.company && <>{lead.company} · </>}
+        {lead.company && <>{lead.company}, </>}
         <Staleness since={lead.lastActivityAt} plain />
       </span>
       {lead.convertedAccountId && !dragging ? (
